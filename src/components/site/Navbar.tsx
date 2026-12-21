@@ -41,11 +41,11 @@ export function Navbar() {
           <Logo wordmark />
         </Link>
 
-        <div className="hidden md:flex items-center gap-1 text-sm ml-10 mr-4">
+        <div className="hidden lg:flex items-center gap-0.5 text-sm whitespace-nowrap ml-6 mr-2">
           <div className="relative group">
             <button
               type="button"
-              className="flex items-center gap-1 px-3 py-2 rounded-full text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors"
+              className="flex items-center gap-1 px-2.5 py-2 rounded-full text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors"
             >
               Services
               <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
@@ -76,22 +76,22 @@ export function Navbar() {
             <a
               key={l.label}
               href={l.href}
-              className="px-3 py-2 rounded-full text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors"
+              className="px-2.5 py-2 rounded-full text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors"
             >
               {l.label}
             </a>
           ))}
         </div>
 
-        <div className="hidden md:block">
+        <div className="hidden lg:flex items-center gap-2 shrink-0">
           <Button
             asChild
-            className="rounded-x bg-green-500 text-white hover:bg-green-600 dark:bg-green-500 dark:text-white dark:hover:bg-green-600 transition-transform hover:scale-[1.03] ml-4"
+            className="rounded-x bg-green-500 text-white hover:bg-green-600 dark:bg-green-500 dark:text-white dark:hover:bg-green-600 transition-transform hover:scale-[1.03]"
           >
             <a href="https://wa.me/+919374437070">Whatsapp</a>
           </Button>
           <Button
-            className="rounded-x bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 transition-transform hover:scale-[1.03] ml-2"
+            className="rounded-x bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 transition-transform hover:scale-[1.03]"
             data-cal-link="dhrumil-sanghvi/15min"
             data-cal-config='{"layout":"month_view"}'
           >
@@ -99,7 +99,7 @@ export function Navbar() {
           </Button>
         </div>
 
-        <div className="md:hidden">
+        <div className="lg:hidden">
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
               <button
