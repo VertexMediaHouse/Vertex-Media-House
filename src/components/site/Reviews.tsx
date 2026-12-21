@@ -73,7 +73,8 @@ const clientReviews: Review[] = [
 
 export const homeReviews = clientReviews;
 
-// Home page only. TODO: drop the two testimonial videos into public/assets/video/testimonials/.
+// Not rendered: no videos in public/assets/video/testimonials/ and no real quotes yet.
+// TODO: add the videos + real quotes, then pass `videos={videoTestimonials}` to <Reviews> again.
 export const videoTestimonials: VideoTestimonial[] = [
   {
     src: "/assets/video/testimonials/1.mp4",

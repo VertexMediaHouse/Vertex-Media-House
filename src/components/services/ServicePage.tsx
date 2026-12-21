@@ -38,7 +38,7 @@ import {
 import { PageShell } from "@/components/site/PageShell";
 import { SectionGlow } from "@/components/site/SectionGlow";
 import { LogoMarquee } from "@/components/site/Marquee";
-import { Reviews, homeReviews, videoTestimonials } from "@/components/site/Reviews";
+import { Reviews, homeReviews } from "@/components/site/Reviews";
 import {
   ServiceCard,
   Portfolio,
@@ -560,7 +560,7 @@ export function ServicePage({ slug }: { slug: string }) {
           </div>
         </SectionWrap>
       </div>
-      <Reviews rows={1} items={homeReviews} videos={videoTestimonials} />
+      <Reviews rows={1} items={homeReviews} />
       <Faq faqs={s.faqs} />
     </PageShell>
   );

@@ -9,12 +9,31 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as RaasRouteImport } from './routes/raas'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as EditRouteImport } from './routes/edit'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AutomateRouteImport } from './routes/automate'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RaasRoute = RaasRouteImport.update({
+  id: '/raas',
+  path: '/raas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
@@ -23,6 +42,11 @@ const PricingRoute = PricingRouteImport.update({
 const EditRoute = EditRouteImport.update({
   id: '/edit',
   path: '/edit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AutomateRoute = AutomateRouteImport.update({
@@ -44,43 +68,108 @@ const ServicesSlugRoute = ServicesSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/automate': typeof AutomateRoute
+  '/contact': typeof ContactRoute
   '/edit': typeof EditRoute
   '/pricing': typeof PricingRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/raas': typeof RaasRoute
+  '/terms': typeof TermsRoute
   '/services/$slug': typeof ServicesSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/automate': typeof AutomateRoute
+  '/contact': typeof ContactRoute
   '/edit': typeof EditRoute
   '/pricing': typeof PricingRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/raas': typeof RaasRoute
+  '/terms': typeof TermsRoute
   '/services/$slug': typeof ServicesSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/automate': typeof AutomateRoute
+  '/contact': typeof ContactRoute
   '/edit': typeof EditRoute
   '/pricing': typeof PricingRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/raas': typeof RaasRoute
+  '/terms': typeof TermsRoute
   '/services/$slug': typeof ServicesSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/automate' | '/edit' | '/pricing' | '/services/$slug'
+  fullPaths:
+    | '/'
+    | '/automate'
+    | '/contact'
+    | '/edit'
+    | '/pricing'
+    | '/privacy-policy'
+    | '/raas'
+    | '/terms'
+    | '/services/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/automate' | '/edit' | '/pricing' | '/services/$slug'
-  id: '__root__' | '/' | '/automate' | '/edit' | '/pricing' | '/services/$slug'
+  to:
+    | '/'
+    | '/automate'
+    | '/contact'
+    | '/edit'
+    | '/pricing'
+    | '/privacy-policy'
+    | '/raas'
+    | '/terms'
+    | '/services/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/automate'
+    | '/contact'
+    | '/edit'
+    | '/pricing'
+    | '/privacy-policy'
+    | '/raas'
+    | '/terms'
+    | '/services/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AutomateRoute: typeof AutomateRoute
+  ContactRoute: typeof ContactRoute
   EditRoute: typeof EditRoute
   PricingRoute: typeof PricingRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  RaasRoute: typeof RaasRoute
+  TermsRoute: typeof TermsRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/raas': {
+      id: '/raas'
+      path: '/raas'
+      fullPath: '/raas'
+      preLoaderRoute: typeof RaasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pricing': {
       id: '/pricing'
       path: '/pricing'
@@ -93,6 +182,13 @@ declare module '@tanstack/react-router' {
       path: '/edit'
       fullPath: '/edit'
       preLoaderRoute: typeof EditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/automate': {
@@ -122,8 +218,12 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AutomateRoute: AutomateRoute,
+  ContactRoute: ContactRoute,
   EditRoute: EditRoute,
   PricingRoute: PricingRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
+  RaasRoute: RaasRoute,
+  TermsRoute: TermsRoute,
   ServicesSlugRoute: ServicesSlugRoute,
 }
 export const routeTree = rootRouteImport

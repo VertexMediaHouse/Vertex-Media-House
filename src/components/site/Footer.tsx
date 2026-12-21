@@ -10,6 +10,10 @@ const footerLinks = [
   { label: "Why Us", href: "/#why-choose-us" },
   { label: "Reviews", href: "/#reviews" },
   { label: "Pricing", href: "/pricing" },
+  { label: "RaaS", href: "/raas" },
+  { label: "Contact", href: "/contact" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms", href: "/terms" },
 ];
 
 const socialLinks = [
@@ -41,7 +45,7 @@ export function Footer() {
         </div>
 
         {/* Links */}
-        <div className="flex items-center gap-6 md:gap-8">
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 md:gap-x-8">
           {footerLinks.map((link) => (
             <a
               key={link.label}
@@ -75,7 +79,8 @@ export function Footer() {
 
       {/* Copyright */}
       <div className="mt-8 text-center text-xs text-neutral-400 dark:text-neutral-600">
-        © {new Date().getFullYear()} Vertex Media House. All rights reserved.
+        <p className="mb-1">Vertex Media House · Vertex Tech House · Ahmedabad, India</p>©{" "}
+        {new Date().getFullYear()} Vertex Media House. All rights reserved.
       </div>
     </footer>
   );

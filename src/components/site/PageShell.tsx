@@ -6,7 +6,7 @@ import { CalendarCTA } from "./CalendarCTA";
 import { FloatingWidgets } from "./FloatingWidgets";
 import { GradualBlur } from "./GradualBlur";
 
-export function PageShell({ children }: { children: React.ReactNode }) {
+export function PageShell({ children, cta = true }: { children: React.ReactNode; cta?: boolean }) {
   return (
     <ThemeProvider>
       <div className="relative min-h-screen w-full bg-neutral-100 dark:bg-black">
@@ -14,7 +14,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
           <div className="relative">
             <Navbar />
             {children}
-            <CalendarCTA />
+            {cta && <CalendarCTA />}
             <Footer />
           </div>
         </main>

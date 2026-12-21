@@ -5,13 +5,14 @@ import { Hero } from "@/components/site/Hero";
 import { Services } from "@/components/site/Services";
 import { Portfolio } from "@/components/site/Portfolio";
 import { WhyChooseUs } from "@/components/site/WhyChooseUs";
-import { Reviews, homeReviews, videoTestimonials } from "@/components/site/Reviews";
+import { Reviews, homeReviews } from "@/components/site/Reviews";
 import { Footer } from "@/components/site/Footer";
 import { FloatingWidgets } from "@/components/site/FloatingWidgets";
 import { GradualBlur } from "@/components/site/GradualBlur";
 import { CalendarCTA } from "@/components/site/CalendarCTA";
 import { TechHouseCTA } from "@/components/site/TechHouseCTA";
 import { seo } from "@/lib/seo";
+import { RaasBanner } from "@/components/site/RaasBanner";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -33,10 +34,11 @@ function Index() {
           <div className="relative">
             <Navbar />
             <Hero />
+            <RaasBanner />
             <Services />
             <Portfolio />
             <WhyChooseUs />
-            <Reviews rows={1} items={homeReviews} videos={videoTestimonials} />
+            <Reviews rows={1} items={homeReviews} />
             <CalendarCTA />
             <TechHouseCTA />
             <Footer />

@@ -1,7 +1,16 @@
 import * as React from "react";
 import { Logo } from "./Logo";
 import { Link } from "@tanstack/react-router";
-import { Menu, FolderHeart, HelpCircle, Info, ChevronDown, Tag, Download } from "lucide-react";
+import {
+  Menu,
+  FolderHeart,
+  HelpCircle,
+  Info,
+  ChevronDown,
+  Tag,
+  Download,
+  Store,
+} from "lucide-react";
 import { serviceList } from "@/components/services/ServicePage";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
@@ -13,6 +22,7 @@ const navLinks = [
   { label: "Why Us", href: "/#why-choose-us", icon: Info },
   { label: "Reviews", href: "/#reviews", icon: HelpCircle },
   { label: "Pricing", href: "/pricing", icon: Tag },
+  { label: "RaaS", href: "/raas", icon: Store },
 ];
 
 export function Navbar() {
