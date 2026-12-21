@@ -15,6 +15,8 @@ import {
   Sparkles,
   GraduationCap,
   MessageCircle,
+  MapPin,
+  ArrowRight,
 } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { SectionGlow } from "@/components/site/SectionGlow";
@@ -115,9 +117,24 @@ const steps = [
 ];
 
 const audiences = [
-  { icon: Stethoscope, title: "Dental clinics" },
-  { icon: Sparkles, title: "Skin & hair clinics" },
-  { icon: GraduationCap, title: "Coaching classes" },
+  {
+    icon: Stethoscope,
+    title: "Dental clinics",
+    description:
+      "Check-up and treatment bookings on WhatsApp, reminders before every visit, follow-ups after, and replies to every Google review.",
+  },
+  {
+    icon: Sparkles,
+    title: "Skin & hair clinics",
+    description:
+      "Consultation bookings, reminders between sessions, and offers and before-care updates posted to your Google profile.",
+  },
+  {
+    icon: GraduationCap,
+    title: "Coaching classes",
+    description:
+      "Batch, timing and fee enquiries answered on WhatsApp, demo-class bookings, and timings kept current on Google.",
+  },
 ];
 
 const tiers = [
@@ -125,6 +142,8 @@ const tiers = [
   { name: "Grow", price: 6999 },
   { name: "Pro", price: 12999 },
 ];
+
+const SETUP = 9999;
 
 const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
@@ -227,43 +246,101 @@ function Raas() {
         </ol>
       </SectionWrap>
 
-      <SectionWrap eyebrow="Who it's for" title="Made for local businesses">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          {audiences.map((a) => (
-            <div
-              key={a.title}
-              className="flex items-center gap-4 rounded-2xl liquid-glass border border-black/10 dark:border-white/10 p-6"
-            >
-              <a.icon className="h-7 w-7 text-[#ff4d31]" />
-              <h3 className="text-lg font-bold text-neutral-900 dark:text-white">{a.title}</h3>
-            </div>
+      <SectionWrap
+        eyebrow="Who it's for"
+        title={
+          <>
+            Made for <span className="text-[#ff4d31]">local businesses</span>
+          </>
+        }
+        subtitle="Businesses that live on appointments, enquiries and their Google rating."
+      >
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+          {audiences.map((a, i) => (
+            <ServiceCard key={a.title} {...a} index={i} />
           ))}
         </div>
+        <p className="mt-8 flex items-center justify-center gap-2 text-sm text-neutral-500 dark:text-neutral-400">
+          <MapPin className="h-4 w-4 text-[#ff4d31]" />
+          Currently onboarding businesses in Ahmedabad, Gujarat.
+        </p>
       </SectionWrap>
 
       <SectionWrap
         eyebrow="Pilot pricing"
-        title="Simple monthly plans"
-        subtitle={`Pilot pricing, per month. One-time setup ${inr(9999)}.`}
+        title={
+          <>
+            Simple <span className="text-[#ff4d31]">monthly</span> plans
+          </>
+        }
+        subtitle="Introductory rates for our pilot businesses. Billed monthly, cancel anytime."
       >
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mx-auto max-w-4xl">
-          {tiers.map((t) => (
-            <div
-              key={t.name}
-              className="rounded-2xl liquid-glass border border-black/10 dark:border-white/10 p-6 text-center"
-            >
-              <span className="inline-block rounded-full bg-[#ff4d31]/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#ff4d31]">
-                Pilot pricing
-              </span>
-              <h3 className="mt-3 text-xl font-bold text-neutral-900 dark:text-white">{t.name}</h3>
-              <p className="mt-2 text-4xl font-extrabold tracking-tight text-neutral-950 dark:text-white">
-                {inr(t.price)}
-                <span className="text-base font-medium text-neutral-500">/mo</span>
-              </p>
-            </div>
-          ))}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mx-auto max-w-5xl items-stretch">
+          {tiers.map((t, i) => {
+            const featured = i === 1;
+            return (
+              <motion.div
+                key={t.name}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className={
+                  featured
+                    ? "relative flex flex-col rounded-3xl p-7 md:p-8 bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 shadow-2xl shadow-[#ff4d31]/10 md:-my-3"
+                    : "relative flex flex-col rounded-3xl p-7 md:p-8 liquid-glass border border-black/10 dark:border-white/10"
+                }
+              >
+                <div className="flex items-center justify-between">
+                  <p
+                    className={`font-mono text-xs uppercase tracking-widest ${featured ? "text-[#ff8a6b] dark:text-[#ff4d31]" : "text-neutral-500"}`}
+                  >
+                    {t.name}
+                  </p>
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#ff4d31]" />
+                </div>
+                <p
+                  className={`mt-6 text-5xl font-extrabold tracking-tight tabular-nums ${featured ? "" : "text-neutral-950 dark:text-white"}`}
+                >
+                  {inr(t.price)}
+                </p>
+                <p
+                  className={`mt-1 text-sm ${featured ? "opacity-60" : "text-neutral-500 dark:text-neutral-400"}`}
+                >
+                  per month
+                </p>
+                <div
+                  className={`my-6 h-px border-t border-dashed ${featured ? "border-white/20 dark:border-black/15" : "border-neutral-300 dark:border-white/15"}`}
+                />
+                <p
+                  className={`flex items-baseline justify-between font-mono text-xs ${featured ? "opacity-70" : "text-neutral-500 dark:text-neutral-400"}`}
+                >
+                  <span className="uppercase tracking-widest">Setup</span>
+                  <span className="tabular-nums">{inr(SETUP)} one-time</span>
+                </p>
+                <Button
+                  className={
+                    featured
+                      ? "group mt-8 w-full rounded-xl py-3 h-auto bg-[#ff4d31] text-white hover:bg-[#e8462c]"
+                      : "group mt-8 w-full rounded-xl py-3 h-auto bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
+                  }
+                  data-cal-link="dhrumil-sanghvi/15min"
+                  data-cal-config='{"layout":"month_view"}'
+                >
+                  Book a demo
+                  <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
+                </Button>
+              </motion.div>
+            );
+          })}
         </div>
-        <CtaButtons className="mt-10 justify-center" />
+        <div className="mt-12 flex flex-col items-center gap-5 text-center">
+          <p className="max-w-xl text-sm text-neutral-500 dark:text-neutral-400">
+            Not sure which plan fits? We'll recommend one on a free demo call, or message us on
+            WhatsApp.
+          </p>
+          <CtaButtons className="justify-center" />
+        </div>
       </SectionWrap>
     </PageShell>
   );
