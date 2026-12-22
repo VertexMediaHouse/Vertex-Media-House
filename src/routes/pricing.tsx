@@ -9,9 +9,8 @@ import { SITE, breadcrumbs, provider, seo } from "@/lib/seo";
 export const Route = createFileRoute("/pricing")({
   head: () =>
     seo({
-      title: "Pricing — Video Editing Packages from $449/mo | Vertex Media House",
-      description:
-        "Video editing plans from $449/month, or build a custom package: short-form videos from $30, long-form from $70, thumbnails from $15.",
+      title: `Pricing — Christmas Offer, Video Editing Packages from $${plans[0].price}/mo | Vertex Media House`,
+      description: `Christmas offer: 20% off every plan. Video editing from $${plans[0].price}/month, or build a custom package — short-form videos from $30, long-form from $70, thumbnails from $15.`,
       path: "/pricing",
       jsonLd: [
         {

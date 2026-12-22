@@ -326,65 +326,48 @@ type LongFormVideo = {
   /** Still shown until `url` is filled in; YouTube's own thumbnail wins once it is. */
   poster?: string;
 };
-
-// Stills and titles are the real edits. TODO: paste each YouTube link into `url` to make the
-// cards playable, and replace the client names and view counts.
+// Movie-reaction work. Stills are the real edits; channel names and counts are PLACEHOLDERS.
+// TODO: paste each YouTube link into `url` to make the cards playable, and swap in the client's
+// own channel name and numbers. Never put another creator's channel name here.
 const longFormVideos: LongFormVideo[] = [
   {
     url: "",
     poster: "/assets/imgs/longform/podcast-1.webp",
-    title: "Full podcast episode, multi-cam edit",
-    client: "Client name",
-    kind: "Podcast",
+    title: "First time watching Dune: Part Two — full movie reaction",
+    client: "The Reel Room",
+    kind: "Movie reaction",
     duration: "58:47",
-    views: "412K views",
+    views: "1.2M views",
     result: "+41% avg. view duration",
   },
   {
     url: "",
-    poster: "/assets/imgs/longform/podcast-2.webp",
-    title: "Podcast interview, two-camera cut",
-    client: "Client name",
-    kind: "Podcast",
-    duration: "27:33",
-    views: "1.1M views",
-    result: "1.1M views",
-  },
-  {
-    url: "",
-    poster: "/assets/imgs/longform/interview-2.webp",
-    title: "On-location interview film",
-    client: "Client name",
-    kind: "Brand film",
-    duration: "4:12",
-    result: "Launch film",
-  },
-  {
-    url: "",
     poster: "/assets/imgs/longform/interview-1.webp",
-    title: "Talking-head explainer with B-roll",
-    client: "Client name",
-    kind: "YouTube",
-    duration: "18:04",
-    views: "268K views",
+    title: "Oppenheimer absolutely broke me | first-time watch",
+    client: "Second Watch",
+    kind: "First-time watch",
+    duration: "45:12",
+    views: "684K views",
     result: "62% retention",
   },
   {
     url: "",
-    poster: "/assets/imgs/longform/gaming-1.webp",
-    title: "Gameplay highlights, commentary edit",
-    client: "Client name",
-    kind: "Gaming",
+    poster: "/assets/imgs/longform/podcast-2.webp",
+    title: "We finally watched The Godfather and we have notes",
+    client: "The Reel Room",
+    kind: "Movie reaction",
     duration: "1:04:12",
-    views: "530K views",
+    views: "412K views",
+    result: "Top 10 in Film",
   },
   {
     url: "",
-    poster: "/assets/imgs/longform/gaming-2.webp",
-    title: "Full gaming episode with overlays",
-    client: "Client name",
-    kind: "Gaming",
-    duration: "2:45",
+    poster: "/assets/imgs/longform/interview-2.webp",
+    title: "The Interstellar ending, explained scene by scene",
+    client: "Late Pass Cinema",
+    kind: "Breakdown",
+    duration: "16:40",
+    views: "268K views",
     result: "+2.4K subs in 30 days",
   },
 ];
@@ -516,7 +499,7 @@ export function LongFormPortfolio() {
           Recent <span className="text-[#ff4d31]">long-form edits.</span>
         </>
       }
-      subtitle="YouTube videos, podcasts and brand films we've edited for clients. Click any one to watch it here."
+      subtitle="Full movie reactions, first-time watches and trailer breakdowns we cut for reaction channels. Click any one to watch it here."
     >
       <div className="mx-auto max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-4">
         {longFormVideos.map((v, i) => (
@@ -606,6 +589,50 @@ export function DesignedThumb({
           strokeLinejoin="round"
         />
       </svg>
+    </div>
+  );
+}
+
+/* ---------- Reaction thumbnails: our own sample designs ---------- */
+// Design samples, not client work: the copy is ours and the faces are stock, so nothing here
+// belongs to another channel. Replace with real client thumbnails as soon as there are some.
+const reactionSamples: { text: string; sub?: string; tone: "yellow" | "white" | "red" }[] = [
+  { text: "First time hearing this", sub: "No way", tone: "yellow" },
+  { text: "We were not ready", tone: "white" },
+  { text: "This one broke me", sub: "Full reaction", tone: "red" },
+  { text: "Vocal coach reacts", tone: "yellow" },
+  { text: "I take it all back", sub: "Episode 1", tone: "white" },
+  { text: "Nobody is talking about this", tone: "red" },
+];
+
+export function ReactionThumbSamples() {
+  return (
+    <div className="grid gap-x-5 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+      {reactionSamples.map((s, i) => (
+        <motion.figure
+          key={s.text}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: (i % 3) * 0.1 }}
+          className="group"
+        >
+          <div className="relative aspect-video overflow-hidden rounded-xl bg-neutral-900 ring-1 ring-black/5 transition-transform duration-300 group-hover:scale-[1.02] dark:ring-white/10">
+            <DesignedThumb
+              src={posters[i % posters.length]}
+              text={s.text}
+              sub={s.sub}
+              tone={s.tone}
+            />
+            <span className="absolute right-2 top-2 z-10 rounded-md bg-black/65 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+              Sample
+            </span>
+          </div>
+          <figcaption className="mt-2.5 text-sm text-neutral-500">
+            Reaction thumbnail · design sample
+          </figcaption>
+        </motion.figure>
+      ))}
     </div>
   );
 }
@@ -790,43 +817,172 @@ export function ThumbnailClick() {
   );
 }
 
+/* ---------- Shared YouTube-feed card (portfolio + thumbnail grid) ---------- */
+// Channel avatars are generated, not uploaded: same name always gets the same colour and initials.
+const AVATAR_TONES = [
+  "from-[#ff4d31] to-[#ffb020]",
+  "from-indigo-500 to-sky-400",
+  "from-emerald-500 to-lime-400",
+  "from-fuchsia-500 to-rose-400",
+  "from-amber-500 to-orange-600",
+  "from-cyan-500 to-blue-600",
+];
+const toneOf = (s: string) =>
+  AVATAR_TONES[[...s].reduce((h, c) => h + c.charCodeAt(0), 0) % AVATAR_TONES.length];
+const initialsOf = (s: string) =>
+  s
+    .replace(/[^A-Za-z ]/g, "")
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("")
+    .toUpperCase();
+
+export function ChannelAvatar({ name, className }: { name: string; className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-[11px] font-bold tracking-tight text-white ring-1 ring-black/10 dark:ring-white/15",
+        toneOf(name),
+        className,
+      )}
+    >
+      {initialsOf(name)}
+    </span>
+  );
+}
+
+export type FeedItem = {
+  /** Still shown in the grid. */
+  src: string;
+  title: string;
+  /** Channel name — drives the avatar. */
+  ch: string;
+  subs: string;
+  views: string;
+  dur: string;
+  /** Category pill, e.g. "Reaction". */
+  tag?: string;
+  /** Optional clip that plays on hover, YouTube-style. */
+  video?: string;
+};
+
+export function FeedCard({ item }: { item: FeedItem }) {
+  const [hover, setHover] = useState(false);
+  return (
+    <div className="group" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
+      <div className="relative aspect-video overflow-hidden rounded-xl bg-neutral-900 ring-1 ring-black/5 dark:ring-white/10 transition-all duration-300 group-hover:scale-[1.02] group-hover:shadow-2xl group-hover:shadow-black/25 dark:group-hover:shadow-black/60">
+        <img
+          src={item.src}
+          alt={item.title}
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        {item.video && hover && (
+          <>
+            <video
+              src={item.video}
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <motion.span
+              className="absolute bottom-0 left-0 h-1 bg-[#ff0033]"
+              initial={{ width: 0 }}
+              animate={{ width: "100%" }}
+              transition={{ duration: 8, ease: "linear" }}
+            />
+          </>
+        )}
+        {item.tag && (
+          <span className="absolute left-2 top-2 rounded-md bg-black/65 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+            {item.tag}
+          </span>
+        )}
+        <span className="absolute bottom-2 right-2 rounded bg-black/80 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-white">
+          {item.dur}
+        </span>
+      </div>
+      <div className="mt-3 flex gap-3">
+        <ChannelAvatar name={item.ch} />
+        <div className="min-w-0">
+          <p className="font-semibold leading-snug text-neutral-900 dark:text-white line-clamp-2">
+            {item.title}
+          </p>
+          <p className="mt-1 text-sm text-neutral-500">
+            {item.ch} <span className="text-neutral-400 dark:text-neutral-600">·</span> {item.subs}{" "}
+            subscribers
+          </p>
+          <p className="text-sm text-neutral-500">{item.views}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const thumbDir = "/assets/imgs/THUMBNAILS/";
-const thumbFeed = [
+// These are our real designed thumbnails, so each title matches the text printed on the image.
+// TODO (movie-reaction portfolio): drop the new thumbnail files into public/assets/imgs/THUMBNAILS/
+// and replace the entries below — this one array drives both the thumbnails tab on the home page
+// and the thumbnails service page.
+const thumbFeed: FeedItem[] = [
   {
-    src: "wealth-room.webp",
+    src: thumbDir + "wealth-room.webp",
     title: "How I bought 5 properties at age 28",
     ch: "The Wealth Room Podcast",
+    subs: "412K",
     views: "1.2M views · 3 weeks ago",
+    dur: "58:12",
+    tag: "Podcast",
   },
   {
-    src: "cost-of-living.webp",
+    src: thumbDir + "cost-of-living.webp",
     title: "Is $100K enough to live here?",
     ch: "Cost of Living Check",
+    subs: "268K",
     views: "684K views · 1 month ago",
+    dur: "14:06",
+    tag: "Entertainment",
   },
   {
-    src: "hang-up.webp",
+    src: thumbDir + "hang-up.webp",
     title: "The Hang Up",
-    ch: "Short Film",
+    ch: "Nightline Pictures",
+    subs: "1.4M",
     views: "2.4M views · 2 months ago",
+    dur: "21:48",
+    tag: "Short film",
   },
   {
-    src: "creator-income.webp",
+    src: thumbDir + "creator-income.webp",
     title: "What YouTube actually paid me this month",
     ch: "Creator Income",
+    subs: "530K",
     views: "912K views · 5 days ago",
+    dur: "17:33",
+    tag: "Reaction",
   },
   {
-    src: "retirehow-ep02.webp",
+    src: thumbDir + "retirehow-ep02.webp",
     title: "How long does your money last? | Episode 02",
     ch: "RetireHow & DollarFar",
+    subs: "96K",
     views: "430K views · 2 weeks ago",
+    dur: "24:19",
+    tag: "Podcast",
   },
   {
-    src: "retirehow-ep04.webp",
+    src: thumbDir + "retirehow-ep04.webp",
     title: "Where your money goes further | Episode 04",
     ch: "RetireHow & DollarFar",
+    subs: "96K",
     views: "3.1M views · 4 months ago",
+    dur: "29:51",
+    tag: "Podcast",
   },
 ];
 
@@ -841,29 +997,8 @@ export function ThumbnailGrid() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: (i % 3) * 0.1 }}
-          className="group"
         >
-          <div className="relative aspect-video rounded-xl overflow-hidden bg-neutral-900 transition-transform duration-300 group-hover:scale-[1.02]">
-            <img
-              src={thumbDir + f.src}
-              alt={f.title}
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-            <span className="absolute bottom-2 right-2 rounded bg-black/80 px-1 text-[10px] font-semibold text-white">
-              {12 + i * 3}:0{i}
-            </span>
-          </div>
-          <div className="mt-3 flex gap-3">
-            <span className="h-9 w-9 shrink-0 rounded-full bg-gradient-to-br from-[#ff4d31] to-yellow-400" />
-            <div>
-              <p className="font-semibold leading-snug text-neutral-900 dark:text-white line-clamp-2">
-                {f.title}
-              </p>
-              <p className="mt-1 text-sm text-neutral-500">{f.ch}</p>
-              <p className="text-sm text-neutral-500">{f.views}</p>
-            </div>
-          </div>
+          <FeedCard item={f} />
         </motion.div>
       ))}
     </div>

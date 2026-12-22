@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Eye, MousePointerClick, TrendingUp, Upload, Users } from "lucide-react";
 import { ServiceCard } from "@/components/edit/EditSections";
 import { serviceList } from "@/components/services/ServicePage";
-import { DesignedThumb, posters } from "@/components/services/ServiceVisuals";
+import { posters } from "@/components/services/ServiceVisuals";
 import { SectionGlow } from "./SectionGlow";
 
 /* Two rows of tiles drifting in opposite directions on a tilted plane, fading into the card. */
@@ -44,10 +44,12 @@ const video = (src: string, d: string) => (
     <span className="absolute bottom-0 left-0 h-0.5 w-2/3 bg-[#ff0033]" />
   </div>
 );
-const thumb = (src: string, text: string, tone: "yellow" | "white" | "red") => (
-  <div className="relative h-20 w-36 rounded-lg overflow-hidden ring-1 ring-white/10 bg-neutral-900">
-    <DesignedThumb src={src} text={text} tone={tone} />
-  </div>
+const thumb = (src: string) => (
+  <img
+    src={src}
+    alt=""
+    className="h-20 w-36 rounded-lg object-cover ring-1 ring-white/10 bg-neutral-900"
+  />
 );
 const stat = (Icon: typeof Eye, value: string, label: string) => (
   <div className="flex h-16 w-40 items-center gap-2.5 rounded-lg bg-white dark:bg-neutral-900 px-3 ring-1 ring-black/10 dark:ring-white/10">
@@ -61,33 +63,46 @@ const stat = (Icon: typeof Eye, value: string, label: string) => (
   </div>
 );
 
+// The drifting tiles mirror the portfolio: the same stills, thumbnails and numbers.
+const lf = "/assets/imgs/longform/";
+const tn = "/assets/imgs/THUMBNAILS/";
 const [p0, p1, p2, p3, p4] = posters;
 const reels: Record<string, React.ReactNode[][]> = {
   "short-form": [[p1, p2, p3, p4, p0].map(reel), [p4, p0, p1, p3, p2].map(reel)],
   "long-form": [
-    [video(p1, "42:10"), video(p3, "18:04"), video(p0, "27:33"), video(p4, "12:48")],
-    [video(p2, "35:20"), video(p1, "1:04:12"), video(p4, "22:15"), video(p3, "16:40")],
+    [
+      video(lf + "podcast-1.webp", "58:47"),
+      video(lf + "interview-1.webp", "45:12"),
+      video(lf + "podcast-2.webp", "1:04:12"),
+      video(lf + "interview-2.webp", "16:40"),
+    ],
+    [
+      video(lf + "interview-2.webp", "22:36"),
+      video(lf + "podcast-2.webp", "31:08"),
+      video(lf + "podcast-1.webp", "12:48"),
+      video(lf + "interview-1.webp", "38:20"),
+    ],
   ],
   thumbnails: [
     [
-      thumb(p1, "Nobody tells you", "yellow"),
-      thumb(p4, "$0 → $10K", "white"),
-      thumb(p2, "Don't buy this", "red"),
-      thumb(p3, "Day 1 vs 100", "yellow"),
+      thumb(tn + "wealth-room.webp"),
+      thumb(tn + "cost-of-living.webp"),
+      thumb(tn + "hang-up.webp"),
+      thumb(tn + "creator-income.webp"),
     ],
     [
-      thumb(p0, "The 5AM myth", "white"),
-      thumb(p1, "Watch before you quit", "red"),
-      thumb(p3, "I tried it", "yellow"),
-      thumb(p4, "Worth it?", "white"),
+      thumb(tn + "retirehow-ep04.webp"),
+      thumb(tn + "retirehow-ep02.webp"),
+      thumb(tn + "creator-income.webp"),
+      thumb(tn + "hang-up.webp"),
     ],
   ],
   "youtube-management": [
     [
-      stat(Users, "+12.9K", "subscribers"),
-      stat(Eye, "1.3M", "views"),
+      stat(Users, "+1.2K", "subscribers"),
+      stat(Eye, "125.4K", "views / 28 days"),
       stat(MousePointerClick, "9.4%", "CTR"),
-      stat(TrendingUp, "+214%", "watch time"),
+      stat(TrendingUp, "7.8K", "watch hours"),
     ],
     [
       stat(Upload, "Fri 5 PM", "scheduled"),

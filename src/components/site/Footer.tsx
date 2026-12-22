@@ -10,7 +10,6 @@ const footerLinks = [
   { label: "Why Us", href: "/#why-choose-us" },
   { label: "Reviews", href: "/#reviews" },
   { label: "Pricing", href: "/pricing" },
-  { label: "RaaS", href: "/raas" },
   { label: "Contact", href: "/contact" },
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Terms", href: "/terms" },

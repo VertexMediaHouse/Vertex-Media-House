@@ -1,9 +1,21 @@
 import * as React from "react";
 import { animate, motion } from "framer-motion";
-import { ArrowRight, BadgePercent, Check, ChevronDown, Mail, Minus, Plus } from "lucide-react";
+import {
+  ArrowRight,
+  BadgePercent,
+  Check,
+  ChevronDown,
+  Gift,
+  Mail,
+  Minus,
+  Plus,
+  Snowflake,
+} from "lucide-react";
 import { Logo } from "./Logo";
 import { SectionGlow } from "./SectionGlow";
+import { ChristmasHero, Snowfall } from "./ChristmasHero";
 import { cn } from "@/lib/utils";
+import { HOLIDAY, offPct, withOffer } from "@/lib/holiday";
 import { services } from "@/components/services/ServicePage";
 
 /* ---------- Rates: every price on the page comes from here ---------- */
@@ -54,7 +66,7 @@ type Selection = { counts: Record<ItemKey, number>; extras: Record<ExtraKey, boo
 const usd = (n: number) =>
   n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
-/** Turns a selection into priced lines and a monthly total. */
+/** Turns a selection into priced lines, the holiday discount and a monthly total. */
 function quote({ counts, extras }: Selection) {
   const lines: { name: string; qty: number; rate: number; amount: number }[] = [];
   for (const it of ITEMS) {
@@ -63,9 +75,10 @@ function quote({ counts, extras }: Selection) {
   }
   for (const ex of EXTRAS)
     if (extras[ex.key]) lines.push({ name: ex.name, qty: 1, rate: ex.rate, amount: ex.rate });
-  return { lines, total: lines.reduce((s, l) => s + l.amount, 0) };
+  const subtotal = lines.reduce((s, l) => s + l.amount, 0);
+  const total = withOffer(subtotal);
+  return { lines, subtotal, discount: subtotal - total, total };
 }
-
 const none = Object.fromEntries(EXTRAS.map((e) => [e.key, false])) as Record<ExtraKey, boolean>;
 const rate = (k: ItemKey) => ITEMS.find((it) => it.key === k)!.rate;
 
@@ -125,7 +138,9 @@ export const plans = [
 ].map((p) => {
   const items = p.items.map((it) => ({ ...it, rate: rate(it.key as ItemKey) }));
   const value = items.reduce((s, it) => s + it.qty * it.rate, 0);
-  return { ...p, items, value, save: value - p.price };
+  // `price` is what they actually pay, so mail links and schema.org stay correct during the offer.
+  const price = withOffer(p.price);
+  return { ...p, items, value, list: p.price, price, save: value - price };
 });
 
 /** Opens a Gmail draft to us with the subject and message filled in; they just hit send. */
@@ -196,6 +211,13 @@ function Builder() {
     "I'd like to get started with this custom monthly package:",
     "",
     ...q.lines.map((l) => `- ${l.qty} × ${l.name} (${usd(l.amount)})`),
+    ...(q.discount
+      ? [
+          "",
+          `Subtotal: ${usd(q.subtotal)}`,
+          `${HOLIDAY.name} (${offPct}% off): -${usd(q.discount)}`,
+        ]
+      : []),
     "",
     `Estimated total: ${usd(q.total)}/month`,
     "",
@@ -366,13 +388,38 @@ function Builder() {
               </p>
             )}
 
+            {q.discount > 0 && (
+              <div className="mt-3 space-y-1.5 border-t border-dashed border-neutral-300 dark:border-white/15 pt-3">
+                <p className="flex justify-between gap-3">
+                  <span className="text-neutral-500">Subtotal</span>
+                  <span className="tabular-nums text-neutral-600 dark:text-neutral-300">
+                    {usd(q.subtotal)}
+                  </span>
+                </p>
+                <p className="flex justify-between gap-3 font-semibold text-emerald-600 dark:text-emerald-400">
+                  <span className="flex items-center gap-1.5 font-sans">
+                    <Gift className="h-4 w-4" />
+                    {HOLIDAY.name} · {offPct}% off
+                  </span>
+                  <span className="tabular-nums">-{usd(q.discount)}</span>
+                </p>
+              </div>
+            )}
+
             <div className="mt-4 flex items-end justify-between gap-3 rounded-2xl bg-neutral-950 dark:bg-white px-4 py-3.5 text-white dark:text-neutral-950">
               <span className="text-[11px] uppercase tracking-widest opacity-70">
                 Total
                 <span className="block normal-case tracking-normal">per month</span>
               </span>
-              <span className="font-sans text-3xl font-bold tracking-tight tabular-nums">
-                <Money value={q.total} />
+              <span className="text-right">
+                {q.discount > 0 && (
+                  <span className="block font-sans text-sm line-through tabular-nums opacity-60">
+                    {usd(q.subtotal)}
+                  </span>
+                )}
+                <span className="block font-sans text-3xl font-bold tracking-tight tabular-nums">
+                  <Money value={q.total} />
+                </span>
               </span>
             </div>
           </div>
@@ -504,7 +551,18 @@ function Plans() {
               {p.name}
             </h3>
             <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">{p.tagline}</p>
-            <div className="mt-6 flex items-center justify-between gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3">
+            {HOLIDAY.on && (
+              <div className="mt-6 flex items-center justify-between gap-3 rounded-2xl border border-[#c8a24a]/40 bg-gradient-to-r from-[#0f3d2e] to-[#7a1020] px-4 py-3 text-white shadow-lg shadow-black/20">
+                <span className="flex items-center gap-2 text-sm font-semibold">
+                  <Gift className="h-5 w-5 text-[#f0d089]" />
+                  {HOLIDAY.name}
+                </span>
+                <span className="rounded-full bg-[#f0d089] px-2.5 py-0.5 text-xs font-bold text-[#3a2a06]">
+                  {offPct}% off
+                </span>
+              </div>
+            )}
+            <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3">
               <span className="flex items-center gap-2 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
                 <BadgePercent className="h-5 w-5" />
                 You save {usd(p.save)}/mo
@@ -517,13 +575,19 @@ function Plans() {
               {usd(p.value)}/month total value
             </p>
             <p className="mt-0.5 flex items-baseline gap-1.5">
+              {p.list > p.price && (
+                <span className="text-xl font-semibold tabular-nums text-neutral-400 line-through dark:text-neutral-500">
+                  {usd(p.list)}
+                </span>
+              )}
               <span className="text-4xl font-bold tracking-tight tabular-nums text-neutral-950 dark:text-white">
                 {usd(p.price)}
               </span>
               <span className="text-neutral-500">/ month</span>
             </p>
             <p className="mt-1 text-xs text-neutral-500">
-              That's {usd(p.save * 12)} saved every year.
+              That's {usd(p.save * 12)} saved every year
+              {HOLIDAY.on && ` — holiday price held until ${HOLIDAY.ends}`}.
             </p>
             <ul className="mt-6 mb-8 space-y-2.5">
               {p.items.map((it) => (
@@ -597,24 +661,37 @@ function Plans() {
 export function PricingSections() {
   return (
     <>
-      <section className="relative w-full overflow-hidden px-4 sm:px-6 md:px-8 pt-10 pb-12 md:pt-16 md:pb-20">
+      <ChristmasHero />
+      {/* Snow carries on over the rest of the page, not just the hero. */}
+      {HOLIDAY.on && <Snowfall />}
+
+      <section
+        id="builder"
+        className="relative w-full overflow-hidden px-4 sm:px-6 md:px-8 pt-10 pb-12 md:pt-16 md:pb-20"
+      >
         <SectionGlow />
         <div className="relative mx-auto max-w-7xl">
           <SectionHead
-            as="h1"
             label="Pricing"
             title={
               <>
                 Build your own <span className="text-[#ff4d31]">package.</span>
               </>
             }
-            sub="Pick what you need each month. Your price updates as you go."
+            sub={
+              HOLIDAY.on
+                ? `Pick what you need each month. Your price updates as you go — with ${offPct}% off already applied.`
+                : "Pick what you need each month. Your price updates as you go."
+            }
           />
           <Builder />
         </div>
       </section>
 
-      <section className="relative w-full overflow-hidden px-4 sm:px-6 md:px-8 py-12 md:py-20">
+      <section
+        id="plans"
+        className="relative w-full overflow-hidden px-4 sm:px-6 md:px-8 py-12 md:py-20"
+      >
         <SectionGlow />
         <div className="relative mx-auto max-w-7xl">
           <SectionHead
@@ -624,7 +701,11 @@ export function PricingSections() {
                 Or save with a <span className="text-[#ff4d31]">ready-made plan.</span>
               </>
             }
-            sub="Same work as ordering each video on its own, for less, with extras thrown in free."
+            sub={
+              HOLIDAY.on
+                ? `Same work as ordering each video on its own, for less, with extras thrown in free — and ${offPct}% off on top until ${HOLIDAY.ends}.`
+                : "Same work as ordering each video on its own, for less, with extras thrown in free."
+            }
           />
           <Plans />
         </div>
