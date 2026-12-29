@@ -38,7 +38,7 @@ const rows = [
 function Contact() {
   return (
     <LegalPage title="Contact us">
-      <p>Questions about our services, RaaS or your data? Reach us any of these ways.</p>
+      <p>Questions about our services or your data? Reach us any of these ways.</p>
       <ul className="!list-none !pl-0 mt-8 grid gap-4">
         {rows.map((r) => (
           <li

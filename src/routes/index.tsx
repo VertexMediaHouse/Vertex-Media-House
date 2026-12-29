@@ -12,7 +12,6 @@ import { GradualBlur } from "@/components/site/GradualBlur";
 import { CalendarCTA } from "@/components/site/CalendarCTA";
 import { TechHouseCTA } from "@/components/site/TechHouseCTA";
 import { seo } from "@/lib/seo";
-import { RaasBanner } from "@/components/site/RaasBanner";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -34,7 +33,6 @@ function Index() {
           <div className="relative">
             <Navbar />
             <Hero />
-            <RaasBanner />
             <Services />
             <Portfolio />
             <WhyChooseUs />

@@ -10,7 +10,6 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TermsRouteImport } from './routes/terms'
-import { Route as RaasRouteImport } from './routes/raas'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as EditRouteImport } from './routes/edit'
@@ -22,11 +21,6 @@ import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RaasRoute = RaasRouteImport.update({
-  id: '/raas',
-  path: '/raas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
@@ -72,7 +66,6 @@ export interface FileRoutesByFullPath {
   '/edit': typeof EditRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
-  '/raas': typeof RaasRoute
   '/terms': typeof TermsRoute
   '/services/$slug': typeof ServicesSlugRoute
 }
@@ -83,7 +76,6 @@ export interface FileRoutesByTo {
   '/edit': typeof EditRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
-  '/raas': typeof RaasRoute
   '/terms': typeof TermsRoute
   '/services/$slug': typeof ServicesSlugRoute
 }
@@ -95,7 +87,6 @@ export interface FileRoutesById {
   '/edit': typeof EditRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
-  '/raas': typeof RaasRoute
   '/terms': typeof TermsRoute
   '/services/$slug': typeof ServicesSlugRoute
 }
@@ -108,7 +99,6 @@ export interface FileRouteTypes {
     | '/edit'
     | '/pricing'
     | '/privacy-policy'
-    | '/raas'
     | '/terms'
     | '/services/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -119,7 +109,6 @@ export interface FileRouteTypes {
     | '/edit'
     | '/pricing'
     | '/privacy-policy'
-    | '/raas'
     | '/terms'
     | '/services/$slug'
   id:
@@ -130,7 +119,6 @@ export interface FileRouteTypes {
     | '/edit'
     | '/pricing'
     | '/privacy-policy'
-    | '/raas'
     | '/terms'
     | '/services/$slug'
   fileRoutesById: FileRoutesById
@@ -142,7 +130,6 @@ export interface RootRouteChildren {
   EditRoute: typeof EditRoute
   PricingRoute: typeof PricingRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
-  RaasRoute: typeof RaasRoute
   TermsRoute: typeof TermsRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
 }
@@ -154,13 +141,6 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/raas': {
-      id: '/raas'
-      path: '/raas'
-      fullPath: '/raas'
-      preLoaderRoute: typeof RaasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy-policy': {
@@ -222,7 +202,6 @@ const rootRouteChildren: RootRouteChildren = {
   EditRoute: EditRoute,
   PricingRoute: PricingRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
-  RaasRoute: RaasRoute,
   TermsRoute: TermsRoute,
   ServicesSlugRoute: ServicesSlugRoute,
 }

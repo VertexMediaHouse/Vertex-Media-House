@@ -9,7 +9,7 @@ export const Route = createFileRoute("/terms")({
     seo({
       title: "Terms of Service | Vertex Media House",
       description:
-        "Terms of Service for Vertex Media House video editing services and RaaS by Vertex, our Google Business Profile, WhatsApp and bookings service.",
+        "Terms of Service for Vertex Media House video editing, thumbnail and channel management services.",
       path: "/terms",
       jsonLd: [breadcrumbs(["Terms of Service", "/terms"])],
     }),
@@ -18,40 +18,32 @@ export const Route = createFileRoute("/terms")({
 
 function Terms() {
   return (
-    <LegalPage title="Terms of Service" updated="21 December 2026">
+    <LegalPage title="Terms of Service" updated="29 December 2026">
       <h2>1. About these terms</h2>
       <p>
         These terms govern your use of vertexmediahouse.com and the services of Vertex Media House
         and Vertex Tech House ("Vertex", "we", "us"), Ahmedabad, Gujarat, India, including video
-        editing and RaaS by Vertex. By using the website or our services, you agree to these terms.
+        editing. By using the website or our services, you agree to these terms.
         A signed proposal or agreement with you takes priority over these terms where they differ.
       </p>
 
       <h2>2. Our services</h2>
       <p>
-        We provide video editing, thumbnails and channel management, and, through RaaS by Vertex,
-        Google Business Profile management, a WhatsApp AI receptionist, appointment bookings and
-        reminders, a leads inbox, follow-ups and reports for local businesses. The exact scope is
-        set by the plan or proposal you choose.
+        We provide video editing, thumbnails and channel management. The exact scope is set by the
+        plan or proposal you choose.
       </p>
 
-      <h2>3. Authorisation to manage your accounts</h2>
+      <h2>3. Access to your accounts</h2>
       <ul>
         <li>
-          You confirm that you own, or are authorised to manage, any Google Business Profile,
-          WhatsApp Business number or other account you connect to our services.
+          You confirm that you own, or are authorised to manage, any channel or account you give us
+          access to.
         </li>
-        <li>
-          You authorise us to act on those accounts only for the features you enable, such as
-          replying to reviews, publishing posts and updating business information.
-        </li>
-        <li>
-          You can revoke our access at any time from your Google Account or Business Profile
-          settings, or by contacting us. Some features stop working once access is revoked.
-        </li>
+        <li>You authorise us to act on those accounts only for the work you have asked for.</li>
+        <li>You can revoke our access at any time.</li>
         <li>
           You remain responsible for the content of your accounts and for following the policies of
-          Google, Meta/WhatsApp and other platforms.
+          YouTube and other platforms.
         </li>
       </ul>
 
@@ -79,14 +71,13 @@ function Terms() {
 
       <h2>7. Privacy</h2>
       <p>
-        Our handling of personal data, including data accessed through Google APIs, is described in
-        our <a href="/privacy-policy">Privacy Policy</a>.
+        Our handling of personal data is described in our <a href="/privacy-policy">Privacy Policy</a>.
       </p>
 
       <h2>8. No guarantees</h2>
       <p>
-        We work to improve your results, but we do not guarantee specific rankings, reviews, views,
-        leads or bookings. Third-party platforms such as Google and WhatsApp may change or limit
+        We work to improve your results, but we do not guarantee specific views, subscribers or
+        revenue. Third-party platforms such as YouTube and Instagram may change or limit
         their features at any time, and we are not responsible for their outages or decisions.
       </p>
 
